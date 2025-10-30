@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX MILITARY FLIGHT SCHOOL - Flight Training Manager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #F0F8FF; /* Nền nhẹ mắt */
+      color: #003366;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(135deg, #003366, #1E90FF); /* Gradient header */
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 5px 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .flight-form, .flight-list {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #003366;
+      border-left: 5px solid #1E90FF;
+      padding-left: 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #003366;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-top: 4px;
+      background-color: #f9fbff;
+    }
+
+    button {
+      background-color: #1E90FF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #0066CC;
+      transform: scale(1.03);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      background-color: #E6F0FF;
+      color: #003366;
+    }
+
+    tr:hover {
+      background-color: #f0f8ff;
+    }
+
+    .link-ptfs {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      background-color: #1E90FF;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .link-ptfs:hover {
+      background-color: #0066CC;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>PHOENIX MILITARY FLIGHT SCHOOL</h1>
+    <p>Flight Training Management & Notification System</p>
+  </header>
+
+  <main>
+    <section class="flight-form">
+      <h2>Add New Flight</h2>
+      <form id="flightForm">
+        <label>Flight Code:</label>
+        <input type="text" id="flightCode" required />
+
+        <label>Pilot Name:</label>
+        <input type="text" id="pilotName" required />
+
+        <label>Aircraft Type:</label>
+        <input type="text" id="aircraftType" placeholder="e.g., F-16, C-130..." required />
+
+        <label>Departure Date & Time:</label>
+        <input type="datetime-local" id="departureTime" required />
+
+        <label>Flight Route:</label>
+        <input type="text" id="route" placeholder="e.g., Perth - Karratha" required />
+
+        <label>Status:</label>
+        <select id="status">
+          <option value="Preparing">Preparing</option>
+          <option value="Departed">Departed</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit">Add Flight</button>
+      </form>
+    </section>
+
+    <section class="flight-list">
+      <h2>Flight Schedule</h2>
+      <table id="flightTable">
+        <thead>
+          <tr>
+            <th>Flight Code</th>
+            <th>Pilot</th>
+            <th>Aircraft</th>
+            <th>Departure Time</th>
+            <th>Route</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <a href="https://ptfs.app/charts#Perth" class="link-ptfs" target="_blank">View Perth Airport Chart (PTFS)</a>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('flightForm');
+    const tableBody = document.querySelector('#flightTable tbody');
+
+    let flights = JSON.parse(localStorage.getItem('flights')) || [];
+
+    function renderFlights() {
+      tableBody.innerHTML = '';
+      flights.forEach((flight) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${flight.code}</td>
+          <td>${flight.pilot}</td>
+          <td>${flight.aircraft}</td>
+          <td>${new Date(flight.time).toLocaleString()}</td>
+          <td>${flight.route}</td>
+          <td>${flight.status}</td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newFlight = {
+        code: document.getElementById('flightCode').value,
+        pilot: document.getElementById('pilotName').value,
+        aircraft: document.getElementById('aircraftType').value,
+        time: document.getElementById('departureTime').value,
+        route: document.getElementById('route').value,
+        status: document.getElementById('status').value,
+      };
+      flights.push(newFlight);
+      localStorage.setItem('flights', JSON.stringify(flights));
+      form.reset();
+      renderFlights();
+    });
+
+    if (Notification.permission !== 'granted') {
+      Notification.requestPermission();
+    }
+
+    function checkNotifications() {
+      const now = new Date().getTime();
+      flights.forEach((flight) => {
+        const flightTime = new Date(flight.time).getTime();
+        if (flightTime - now < 600000 && flightTime - now > 0 && flight.notified !== true) {
+          new Notification(`Upcoming Flight!`, {
+            body: `${flight.code} - Pilot ${flight.pilot} departs at ${new Date(flight.time).toLocaleTimeString()}`,
+            icon: 'https://cdn-icons-png.flaticon.com/512/1995/1995515.png',
+          });
+          flight.notified = true;
+          localStorage.setItem('flights', JSON.stringify(flights));
+        }
+      });
+    }
+
+    setInterval(checkNotifications, 60000);
+    renderFlights();
+  </script>
+</body>
+</html>

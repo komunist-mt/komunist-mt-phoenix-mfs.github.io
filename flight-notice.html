@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX MILITARY FLIGHT SCHOOL – FLIGHT NOTICE SYSTEM</title>
+  <style>
+    :root {
+      --primary: #003366;
+      --secondary: #1E90FF;
+      --background: #F0F8FF;
+      --text-dark: #1a1a1a;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--background);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 25px 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: var(--white);
+      padding: 35px;
+      border-radius: 14px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+      transition: border 0.3s, box-shadow 0.3s;
+      background-color: #fdfdfd;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 6px var(--secondary);
+      outline: none;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: var(--white);
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--secondary);
+      transform: scale(1.03);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 35px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    th {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 12px;
+      text-align: left;
+    }
+
+    td {
+      background-color: #fff;
+      border-bottom: 1px solid #ccc;
+      padding: 10px;
+      font-size: 0.95rem;
+    }
+
+    tr:hover td {
+      background-color: #E6F2FF;
+    }
+
+    .action-btn {
+      background-color: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .action-btn:hover {
+      background-color: var(--primary);
+    }
+
+    .printable {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: var(--primary);
+      color: white;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .printable, .printable * {
+        visibility: visible;
+      }
+      .printable {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      @page {
+        size: A4;
+        margin: 20mm;
+      }
+      .notice-page {
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>PHOENIX MILITARY FLIGHT SCHOOL</h1>
+    <p>FLIGHT NOTICE MANAGEMENT SYSTEM</p>
+  </header>
+
+  <main>
+    <form id="flightForm">
+      <label for="flightId">Flight ID</label>
+      <input type="text" id="flightId" placeholder="Enter flight code..." required />
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required />
+
+      <label for="time">Time</label>
+      <input type="time" id="time" required />
+
+      <label for="departure">Departure Airport</label>
+      <input type="text" id="departure" value="[IIAB] McConnell AFB" required />
+
+      <label for="destination">Destination Airport(s)</label>
+      <textarea id="destination" placeholder="List all landing airports..." required></textarea>
+
+      <label for="waypoints">Island Waypoints</label>
+      <textarea id="waypoints" placeholder="List islands flown over..."></textarea>
+
+      <label for="aircraft">Aircraft Type</label>
+      <input type="text" id="aircraft" required />
+
+      <label for="numAircraft">Number of Aircraft</label>
+      <input type="number" id="numAircraft" min="1" value="1" required />
+
+      <label for="pilot">Pilot in Command</label>
+      <input type="text" id="pilot" required />
+
+      <label for="students">Students Participating (Names, Roles, Ranks)</label>
+      <textarea id="students" placeholder="E.g. Cadet John Doe - Co-Pilot - Sergeant"></textarea>
+
+      <label for="mission">Mission Type</label>
+      <select id="mission">
+        <option value="training">Training</option>
+        <option value="exercise">Exercise</option>
+      </select>
+
+      <label for="remarks">Remarks</label>
+      <textarea id="remarks" placeholder="Additional details..."></textarea>
+
+      <button type="button" onclick="addFlight()">Add Flight to Schedule</button>
+    </form>
+
+    <table id="scheduleTable">
+      <thead>
+        <tr>
+          <th>Flight ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Departure</th>
+          <th>Destination(s)</th>
+          <th>Aircraft</th>
+          <th>Mission</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button onclick="generateNotices()">Generate Printable Notices</button>
+    <button onclick="window.print()">Print Notices</button>
+  </main>
+
+  <footer>
+    © 2025 Phoenix Military Flight School – Operations Department
+  </footer>
+
+  <div class="printable" id="printable"></div>
+
+  <script>
+    let flights = [];
+
+    function addFlight() {
+      const flight = {
+        flightId: document.getElementById('flightId').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        departure: document.getElementById('departure').value,
+        destination: document.getElementById('destination').value,
+        waypoints: document.getElementById('waypoints').value,
+        aircraft: document.getElementById('aircraft').value,
+        numAircraft: document.getElementById('numAircraft').value,
+        pilot: document.getElementById('pilot').value,
+        students: document.getElementById('students').value,
+        mission: document.getElementById('mission').value,
+        remarks: document.getElementById('remarks').value
+      };
+
+      if (!flight.flightId || !flight.date || !flight.time || !flight.aircraft || !flight.pilot) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      flights.push(flight);
+      updateTable();
+      document.getElementById('flightForm').reset();
+      document.getElementById('departure').value = '[IIAB] McConnell AFB';
+    }
+
+    function updateTable() {
+      const tbody = document.querySelector('#scheduleTable tbody');
+      tbody.innerHTML = '';
+      flights.forEach((f, index) => {
+        const row = `<tr>
+          <td>${f.flightId}</td>
+          <td>${f.date}</td>
+          <td>${f.time}</td>
+          <td>${f.departure}</td>
+          <td>${f.destination}</td>
+          <td>${f.aircraft} (${f.numAircraft})</td>
+          <td>${f.mission === 'training' ? 'Training' : 'Exercise'}</td>
+          <td><button class='action-btn' onclick="removeFlight(${index})">Delete</button></td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function removeFlight(index) {
+      flights.splice(index, 1);
+      updateTable();
+    }
+
+    function generateNotices() {
+      const printable = document.getElementById('printable');
+      printable.innerHTML = '';
+      flights.forEach(f => {
+        const page = document.createElement('div');
+        page.className = 'notice-page';
+        page.innerHTML = `
+          <h2 style="color: var(--primary); text-align:center;">PHOENIX MILITARY FLIGHT SCHOOL</h2>
+          <h3 style="color: var(--secondary); text-align:center;">Official Flight Notice</h3>
+          <p><strong>Flight ID:</strong> ${f.flightId}</p>
+          <p><strong>Date:</strong> ${f.date}</p>
+          <p><strong>Time:</strong> ${f.time}</p>
+          <p><strong>Departure Airport:</strong> ${f.departure}</p>
+          <p><strong>Destination Airports:</strong> ${f.destination}</p>
+          <p><strong>Island Waypoints:</strong> ${f.waypoints}</p>
+          <p><strong>Aircraft Type:</strong> ${f.aircraft}</p>
+          <p><strong>Number of Aircraft:</strong> ${f.numAircraft}</p>
+          <p><strong>Pilot in Command:</strong> ${f.pilot}</p>
+          <p><strong>Students:</strong> ${f.students}</p>
+          <p><strong>Mission Type:</strong> ${f.mission === 'training' ? 'Training' : 'Exercise'}</p>
+          <p><strong>Remarks:</strong> ${f.remarks}</p>
+          <footer style="margin-top:30px; border-top:2px solid var(--primary); padding-top:10px; text-align:center;">
+            <p>Issued by Phoenix Military Flight School – Operations Command</p>
+            <p>Contact: ops@phoenixmfs.gov</p>
+          </footer>
+        `;
+        printable.appendChild(page);
+      });
+    }
+  </script>
+</body>
+</html>

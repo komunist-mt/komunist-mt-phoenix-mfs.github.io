@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOENIX MILITARY FLIGHT SCHOOL - Electronic Report Card</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #F0F8FF;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #003366, #1E90FF);
+      color: white;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366;
+    }
+
+    .login-box {
+      text-align: center;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #1E90FF;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #003366;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1E90FF;
+      color: white;
+    }
+
+    .logout {
+      float: right;
+      background: #dc3545;
+    }
+
+    .logout:hover {
+      background: #a71d2a;
+    }
+
+    .add-form {
+      margin-top: 20px;
+      background: #eaf4ff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>PHOENIX MILITARY FLIGHT SCHOOL<br>Electronic Report Card System</header>
+
+  <div class="container" id="loginPage">
+    <h2>Login System</h2>
+    <div class="login-box">
+      <input type="text" id="username" placeholder="Username" /><br />
+      <input type="password" id="password" placeholder="Password" /><br />
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <div class="container" id="dashboard" style="display: none;">
+    <h2 id="roleTitle"></h2>
+    <button class="logout" onclick="logout()">Logout</button>
+    <div id="reportSection"></div>
+  </div>
+
+  <div class="footer">
+    © 2025 PHOENIX MILITARY FLIGHT SCHOOL. All Rights Reserved.
+  </div>
+
+  <script>
+    const reportCards = [];
+
+    function login() {
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      if (user === "Quanlicapcao" && pass === "QLPMFS") {
+        showDashboard("High-Level Admin", true);
+      } else if (user === "Giangvien" && pass === "GVPMFS") {
+        showDashboard("Instructor Access", false);
+      } else {
+        alert("❌ Invalid username or password!");
+      }
+    }
+
+    function logout() {
+      document.getElementById("dashboard").style.display = "none";
+      document.getElementById("loginPage").style.display = "block";
+    }
+
+    function showDashboard(role, isAdmin) {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+      document.getElementById("roleTitle").innerText = `Welcome: ${role}`;
+      let html = `
+        <table>
+          <tr>
+            <th>Student Name</th>
+            <th>Class</th>
+            <th>Flight Hours</th>
+            <th>Grade</th>
+            ${isAdmin ? '<th>Actions</th>' : ''}
+          </tr>
+          ${reportCards.map((r, i) => `
+            <tr>
+              <td>${r.name}</td>
+              <td>${r.className}</td>
+              <td>${r.hours}</td>
+              <td>${r.grade}</td>
+              ${isAdmin ? `<td><button onclick="deleteRecord(${i})">🗑️ Delete</button></td>` : ''}
+            </tr>
+          `).join('')}
+        </table>
+      `;
+
+      if (isAdmin) {
+        html += `
+          <div class="add-form">
+            <h3>Add New Record</h3>
+            <input type="text" id="sName" placeholder="Student Name">
+            <input type="text" id="sClass" placeholder="Class">
+            <input type="number" id="sHours" placeholder="Flight Hours">
+            <input type="text" id="sGrade" placeholder="Grade (A/B/C...)">
+            <button onclick="addRecord()">Add Record</button>
+          </div>
+        `;
+      }
+
+      document.getElementById("reportSection").innerHTML = html;
+    }
+
+    function addRecord() {
+      const name = document.getElementById("sName").value;
+      const className = document.getElementById("sClass").value;
+      const hours = document.getElementById("sHours").value;
+      const grade = document.getElementById("sGrade").value;
+      if (!name || !className || !hours || !grade) return alert("Please fill all fields!");
+      reportCards.push({ name, className, hours, grade });
+      showDashboard("High-Level Admin", true);
+    }
+
+    function deleteRecord(i) {
+      if (confirm("Delete this record?")) {
+        reportCards.splice(i, 1);
+        showDashboard("High-Level Admin", true);
+      }
+    }
+  </script>
+</body>
+</html>
